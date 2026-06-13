@@ -5,10 +5,15 @@ const {createComment, UpdateCreateComment} = require('../validation/commentValid
 
 const postComment = async (req, res, next) => {
     try {
-        const{error, value} = createComment.validate(req.body)
+        const{error} = createComment.validate(req.body)
         if(error) 
             return res.status(400).json({error: error.details[0].message});
-        const comment = new commentModel(value);
+        const comment = new commentModel(
+            {
+                comment: req.body.comment,
+                userId: req.user._id
+                
+            });
         await comment.save();
         return res.status(200).json({message: "Comment Saved", data: comment})
     } catch (error) {

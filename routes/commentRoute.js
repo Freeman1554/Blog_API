@@ -3,12 +3,13 @@ const {postComment,
     getComment,
     patchCommentById, 
     deleteCommentById} = require('../controllers/comment.controller.js');
+const requireAuth = require('../middlewares/requireAuth.js');
 
 const router = express.Router();
 
-router.post('/comment', postComment)
+router.post('/comment', requireAuth, postComment)
 
-router.get('/comment', getComment)
+router.get('/comment', requireAuth, getComment)
 
 router.patch('/comment/:id', patchCommentById)
 

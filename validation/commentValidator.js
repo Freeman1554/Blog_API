@@ -6,7 +6,7 @@ const Joi = require('joi');
 const createComment = Joi.object({
     username: Joi.string().min(3).max(20).optional(),
     comment: Joi.string().min(3).max(40).optional(),
-    articleId: Joi.string().min(3).max(50).required()
+    articleId: Joi.string().min(3).max(50)
 })
 
 const UpdateCreateComment = Joi.object({

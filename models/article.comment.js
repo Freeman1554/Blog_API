@@ -3,15 +3,21 @@ const mongoose = require('mongoose');
 
 
 const commentSchema = new mongoose.Schema({
-    articleId: {
+    userId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Article",
-        required: true
+        required: true,
+        ref: "User"
     },
-     username: {
+
+    articleId: {
         type: String,
-        default: "Anonymous"
+        
     },
+    //  articleId: {
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref: "User",
+    //     required: true
+    // },
     comment: {
         type: String,
         required: true

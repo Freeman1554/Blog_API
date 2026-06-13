@@ -5,11 +5,15 @@ const {createArticle, updateArticleValidator} = require('../validation/articleVa
 
 const postArticle = async (req, res, next) => {
     try {
-        const{error, value} = createArticle.validate(req.body);
+        const{error} = createArticle.validate(req.body);
         if(error)
             return res.status(400).json({message: error.details[0].message});
      
-        const articleNew = new articleModel({...value,
+        const articleNew = new articleModel({
+            userId: req.user._id,
+            title: req.body.title,
+            content: req.body.content,
+            author: req.user._id,
             image: req.file
                 ? `/uploads/${req.file.filename}`
                 : null
@@ -45,6 +49,7 @@ const getAllArticle = async(req, res, next)=> {
         .limit(limit)
         .skip(skip)
         .sort({createdAt: -1})
+        .populate('author', 'name _id email')
 
         res.status(200).json({message:"Articles Fetched", data: allArticles})
 

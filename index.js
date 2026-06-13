@@ -7,6 +7,7 @@ const errorHandler = require('./middlewares/errorHandler.js')
 const path = require('path')
 const ArticleRoutes = require('./routes/articleRoutes.js')
 const CommentRoutes = require('./routes/commentRoute.js')
+const UserRoutes = require('./routes/userRoute.js')
 
 
 
@@ -29,6 +30,7 @@ app.use("/public", express.static(path.join(__dirname, "public")));
 
 app.use('/api', ArticleRoutes)
 app.use('/api', CommentRoutes)
+app.use('/api/users', UserRoutes)
 
 
 

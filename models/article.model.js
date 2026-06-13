@@ -3,6 +3,12 @@ const mongoose = require('mongoose');
 
 
 const articleSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+        ref: "User"
+    },
+    
     title: {
         type: String,
         required: true,
@@ -17,8 +23,9 @@ const articleSchema = new mongoose.Schema({
         required: true
     },
     author: {
-        type: String,
-        default: "Guest"
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
     image: {
         type: String
