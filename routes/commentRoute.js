@@ -9,11 +9,11 @@ const router = express.Router();
 
 router.post('/comment', requireAuth, postComment)
 
-router.get('/comment', requireAuth, getComment)
+router.get('/comment', getComment)
 
-router.patch('/comment/:id', patchCommentById)
+router.patch('/comment/:id', requireAuth, patchCommentById)
 
-router.delete('/comment/:id', deleteCommentById)
+router.delete('/comment/:id', requireAuth, deleteCommentById)
 
 
 module.exports = router;

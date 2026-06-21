@@ -12,6 +12,7 @@ const requireAuth = async(req, res, next) => {
     
     //Ensure user still exist even if token is valid
     const user = await UserModel.findById(payload.userId)
+    
     if(!user)
         return res.status(404).json({message: "User not found"})
 

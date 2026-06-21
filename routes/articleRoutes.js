@@ -10,13 +10,13 @@ const router = express.Router();
 
 
 
-router.post('/articles', uploadMiddleware, requireAuth, postArticle)
+router.post('/articles', requireAuth, uploadMiddleware, postArticle)
 
-router.get('/articles/', requireAuth, getAllArticle)
+router.get('/articles/', getAllArticle)
 
-router.get('/articles/search', requireAuth, getOneArticle)
+router.get('/articles/search', getOneArticle)
 
-router.get('/articles/:id', requireAuth, getArticleById)
+router.get('/articles/:id', getArticleById)
 
 router.patch('/articles/:id', updateArticleById)
 
